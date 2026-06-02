@@ -1,0 +1,51 @@
+services:
+  mongo_db:
+    image: mongo:latest
+    container_name: firecamp-mongo
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: "sa"
+      MONGO_INITDB_ROOT_PASSWORD: "1"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - firecamp_network
+    ports:
+      - "27017:27017" # remove this if only containers need MongoDB
+
+  yt-link-extractor-server:
+    image: yt-link-extractor-server:latest
+    container_name: yt-link-extractor-server
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      WS_URL: "/ws/music"
+    networks:
+      - firecamp_network
+
+  firecamp-discord-bot:
+    image: firecamp-bot:latest
+    container_name: firecamp-discord-bot
+    restart: always
+    environment:
+      TOKEN: ""
+      MONGO_HOST: "mongo_db"
+      MONGO_PORT: "27017"
+      MONGO_USERNAME: "sa"
+      MONGO_PASSWORD: "1"
+      MONGO_DB_NAME: "firecamp_db"
+      MONGO_COLLECTION_NAME: "bot_server_settings"
+      MUSIC_API_WS_URL: "ws://yt-link-extractor-server:8000/ws/music"
+    depends_on:
+      - mongo_db
+      - yt-link-extractor-server
+    networks:
+      - firecamp_network
+
+volumes:
+  mongo_data:
+
+networks:
+  firecamp_network:
+    driver: bridge

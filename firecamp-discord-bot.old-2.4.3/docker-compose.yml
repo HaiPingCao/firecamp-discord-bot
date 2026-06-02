@@ -1,0 +1,6 @@
+services:
+  firecampdiscordbot:
+    image: firecampdiscordbot
+    build:
+      context: .
+      dockerfile: ./Dockerfile
