@@ -15,7 +15,6 @@ collection = db["bot_server_settings"]
 bot_global_settings = {
     "_id": "",
     "bot_owner_id": "",
-    
 }
 
 guild_settings = {

@@ -1,24 +1,5 @@
-from collections.abc import Callable
+import config
 
-import discord
-from discord import app_commands
-
-
-# Populate with Discord user IDs that have bot-level admin access.
-BOT_ADMIN_IDS: set[int] = {
-    841524772503945237,
-}
-
-def is_bot_admin() -> Callable:
-    """
-    Requires the invoking user to be in BOT_ADMIN_IDS.
-    Guild admins do NOT implicitly pass this check.
-    """
-    async def predicate(interaction: discord.Interaction) -> bool:
-        if interaction.user.id in BOT_ADMIN_IDS:
-            return True
-        raise app_commands.CheckFailure("This command is restricted to bot administrators.")
-    return app_commands.check(predicate)
 
 def get_cogs():
     from pathlib import Path
@@ -31,17 +12,28 @@ def get_cogs():
         if file.is_file() and file.suffix == ".py" and file.name != "__init__.py"
     ]
 
-def get_version():
+
+def get_version() -> str:
     import subprocess
 
     try:
         # Runs the git command and captures the output
-        branch = subprocess.check_output(
-            ["git", "rev-parse", "--abbrev-ref", "HEAD"], 
-            stderr=subprocess.STDOUT
-        ).decode("utf-8").strip()
-        return branch
+        branch = (
+            subprocess.check_output(
+                ["git", "rev-parse", "--abbrev-ref", "HEAD"], stderr=subprocess.STDOUT
+            )
+            .decode("utf-8")
+            .strip()
+        )
+        return "dev" + branch
     except subprocess.CalledProcessError:
-        return "-"
+        return "unknown"
     except Exception:
-        return "-"
+        return "unknown"
+
+
+def check_authorization(user_id: int) -> bool:
+    for uid in config.BOT_OWNER_UID:
+        if str(user_id) == str(uid):
+            return True
+    return False
