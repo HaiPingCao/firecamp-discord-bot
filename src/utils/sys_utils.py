@@ -1,4 +1,5 @@
-import config
+import discord
+from discord.ext import commands
 
 
 def get_cogs():
@@ -13,7 +14,7 @@ def get_cogs():
     ]
 
 
-def get_version() -> str:
+def get_git_branch() -> str:
     import subprocess
 
     try:
@@ -25,15 +26,24 @@ def get_version() -> str:
             .decode("utf-8")
             .strip()
         )
-        return "dev" + branch
+        return "dev " + branch
     except subprocess.CalledProcessError:
         return "unknown"
     except Exception:
         return "unknown"
 
 
-def check_authorization(user_id: int) -> bool:
-    for uid in config.BOT_OWNER_UID:
-        if str(user_id) == str(uid):
-            return True
-    return False
+async def check_authorization(
+    client: commands.Bot, interaction: discord.Interaction
+) -> int:
+    """Check if the user is authorized to use the command.
+    Returns:
+        0: Owner
+        1: Admin
+        -1: Not authorized
+    """
+    if await client.is_owner(interaction.user):
+        return 0
+    if interaction.permissions.administrator:
+        return 1
+    return -1

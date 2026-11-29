@@ -8,8 +8,8 @@
                "name": "Firecamp Debug",
                "type": "debugpy",
                "request": "launch",
-               "program": "main.py",
-               "console": "externalTerminal"
+               "program": "${workspaceFolder}/src/main.py",
+               "console": "integratedTerminal"
           },
      ]
 }
