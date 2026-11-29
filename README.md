@@ -1,5 +1,7 @@
 # firecamp-discord-bot
 
+## The bot codebase is currently being rewritten.
+
 A discord bot written in python with discord.py
 
 `IMPORTANT`: docker image of [python-youtube-downloader-core](https://github.com/HaiPingCao/python-youtube-downloader-core) is required
