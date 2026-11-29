@@ -8,7 +8,7 @@ import asyncio
 class Event(commands.Cog):
     def __init__(self, client):
         self.client = client
-        self.bot_version = utils.get_version()
+        self.bot_version = utils.get_git_branch()
 
     # Bot presence status task
     async def status_task(self):

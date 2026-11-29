@@ -1,0 +1,12 @@
+{
+  "bot_config": {
+    "_id": "config",
+    "owner_id": null,
+    "schema_version": 1
+  },
+  "guild_defaults": {
+    "log_channel_id": null,
+    "bot_channel_id": null,
+    "settings": {}
+  }
+}

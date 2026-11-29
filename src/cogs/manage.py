@@ -33,7 +33,7 @@ class Manage(commands.Cog):
     @app_commands.autocomplete(cog=rl_autocomplete)
     async def reload(self, interaction: discord.Interaction, cog: str):
         #! Check permission
-        if not utils.check_authorization(interaction.user.id):
+        if utils.check_authorization(self.client, interaction) != 0:
             await interaction.response.send_message(
                 "You are not authorized to use this command.", ephemeral=True
             )
