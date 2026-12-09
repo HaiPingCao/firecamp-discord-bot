@@ -1,10 +1,10 @@
 # firecamp-discord-bot
 
-## The bot codebase is currently being rewritten.
+## The bot is currently under maintenance. Most of the features are unavailable. 
 
-A discord bot written in python with discord.py
+A Discord bot written in Python with discord.py
 
-`IMPORTANT`: docker image of [python-youtube-downloader-core](https://github.com/HaiPingCao/python-youtube-downloader-core) is required
+`IMPORTANT`: Docker image of [python-youtube-downloader-core](https://github.com/HaiPingCao/python-youtube-downloader-core) is required
 
 Docker build image
 
